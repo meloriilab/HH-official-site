@@ -34,8 +34,8 @@ JK = {"005":"03-02","004":"03-01","003":"04-01","002":"02-01","001":"01-01"}   #
 RELS = [("004","prs","月日の奏","つきひのかなで","Prisméa"),("003","blc","Rule the Darkness","","Blackveil Harmonic"),("005","prs","Midnight Mirage","","Prisméa"),("002","nct","宵の翼","よいのつばさ","NocturnalFizz"),("001","trt","薄紅梅","うすこうばい","トリアティーク")]   # 並び順＝YouTubeでMVを公開した日の新しい順（Kさんの回答 2026-11-14。日付は CRED）
 
 # お知らせ（新しいものを上に）: (日付, 札, 本文)。札は MV / MUSIC / INFO のどれか
-NEWS = [("2026.12.12","INFO","公式サイトOpen")]
-NEWS_X = "最新情報は公式Xでお知らせしています"   # 2026-12-11 スマホ点検：サイトの更新は続けにくいので、最新情報はXへ（Kさんの方針）。お知らせの下からXへ行けるように   # Kさんの回答（2026-11-14）：今のところこの1件だけ。日付は公開日（2026-11-28 Kさん：公開を 12/12 に変更）
+NEWS = [("2026.12.12","INFO","公式サイトOpen")]   # Kさんの回答（2026-11-14）：今のところこの1件だけ。日付は公開日（2026-11-28 Kさん：公開を 12/12 に変更）
+NEWS_X = "最新情報は公式Xでお知らせしています"   # 2026-12-11 スマホ点検：サイトの更新は続けにくいので、最新情報はXへ（Kさんの方針）。お知らせの下からXへ行けるように
 # ピックアップ曲（RELS の先頭の番号で選ぶ）と、その公開日。扉の紋章・ユニット名は、選んだ曲のユニットに自動で変わる
 # (ユニット, 曲名, ふりがな, 公開日, MVのアドレス)。わからない欄は空（空なら画面に出さない）
 PICK = ("prs", "月日の奏", "つきひのかなで", "", YT_MV)
@@ -301,7 +301,7 @@ def body():
          ("02-1",18,0.797,-0.04,2,".12"),("02-2",31,0.815,-0.04,2,".12"),
          ("01-2",43,1.277,-0.56,3,".04"),("01-3",75,1.38,-0.56,3,".04"),("01-1",59,1.356,-0.56,4,".04")]
     lineup="".join(f'<img style="left:{x}%;--s:{sz};--y:{y};z-index:{z}" src="images/chara/{k}.webp" alt="{alt(k)}" data-speed="{sp}">' for k,x,sz,y,z,sp in FIG)
-    pu_u,PT,PK,PD,PMV=PICK; PN=NO[pu_u]; PUN=next(n for no,u,code,n,*_ in UNITS if u==pu_u)   # ピックアップ曲。扉の紋章はこの曲のユニットのもの
+    pu_u,PT,PK,PD,PMV=PICK; PNO=next(n for n,u,t,*_ in RELS if t==PT); PN=NO[pu_u]; PUN=next(n for no,u,code,n,*_ in UNITS if u==pu_u)   # ピックアップ曲。扉の紋章はこの曲のユニットのもの
     return f'''{header()}
 <main>
 <section class="fv">
@@ -309,7 +309,7 @@ def body():
   <h1 class="hx"><small>野鳥擬人化×AI楽曲</small><b>ハミングハーツ</b></h1>
   <p class="catch"><span>本能のまま、</span><span>歌う。</span></p>
   <p class="hint" aria-hidden="true">Scroll</p>
-  <div class="fv-now"><p class="fv-nt"><span class="fv-l">New Release</span><b>{rb(PT,PK)}</b><small>{PUN}</small></p><p class="row fv-b"><a class="btn on" href="{PMV}">MV</a><button class="btn" type="button" data-try="{tid("004")}">{TRY}</button></p></div>
+  <div class="fv-now"><p class="fv-nt"><span class="fv-l">New Release</span><b>{rb(PT,PK)}</b><small>{PUN}</small></p><p class="row fv-b"><a class="btn on" href="{PMV}">MV</a><button class="btn" type="button" data-try="{tid(PNO)}">{TRY}</button></p></div>
 </section>
 <section class="sec pu" id="pickup"><h2><span>Pick Up</span><small>ピックアップ曲</small></h2>
 <div class="pu-g">
@@ -672,18 +672,15 @@ a.flag:hover .f-go{background:var(--tx);color:var(--c)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.ph img,.trio img{filter:none}}
 /* 2026-12-11 スマホ点検：最初の画面から曲に入れるように、見えている画面の下端に最新曲の帯（MV・Listen）。集合絵は動かさない。見える高さ（100svh）が最初の画面より低い端末でも隠れない */
-.fv-now{position:absolute;z-index:5;left:0;right:0;top:calc(min(100svh,700px) - 72px);display:flex;align-items:center;gap:12px;padding:10px var(--gx);background:rgba(250,250,248,.92);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.fv-now{display:none;position:absolute;z-index:5;left:0;right:0;top:calc(min(100svh,700px) - 80px);align-items:center;gap:12px;padding:10px var(--gx);background:rgba(250,250,248,.92);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .fv-nt{margin:0;flex:1 1 auto;min-width:0;display:grid;gap:3px}
 .fv-l{font:italic 500 12px/1 var(--en);letter-spacing:.06em;color:var(--sub)}
-.fv-nt b{font:500 17px/1.3 var(--min);letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fv-nt b rt{font-size:9px}
+.fv-nt b{font:500 17px/1.7 var(--min);letter-spacing:.06em;white-space:nowrap}.fv-nt b rt{font-size:9px}
 .fv-nt small{font:500 12px/1 var(--en);letter-spacing:.02em;color:var(--sub)}
 .fv-b{flex:0 0 auto;width:176px;margin:0;background:var(--bg)}.fv-b .btn{min-width:0;min-height:44px;font-size:16px}
-@media(min-width:700px) and (max-width:899px){.fv-now{top:calc(min(100svh,880px) - 76px)}}
-@media(min-width:900px){.fv-now{top:calc(min(100svh,900px) - 108px);left:var(--gx);right:auto;width:440px;padding:12px 16px;border:1px solid var(--ink)}}
+@media(max-width:699px) and (min-height:620px) and (orientation:portrait){.fv-now{display:flex}}   /* 見える高さが620px未満の画面・横向き・タブレット・PCでは出さない（帯が立ち絵の顔に重なるため。チェック役 2026-12-11） */
 /* 2026-12-11 スマホ点検：お知らせの下からXへ */
 .nx-c{margin:0 0 14px;font-size:13px;color:var(--sub)}.nx{margin:0;width:fit-content}.nx .btn{min-width:180px}
-/* 2026-12-11 スマホ点検：ユニットの札を指で押しやすく（見た目の高さ34px＋上下5pxずつの押せる範囲＝44px） */
-@media(max-width:699px){.upills{row-gap:10px}.up-a{position:relative;min-height:34px;font-size:12px}.up-a::after{content:"";position:absolute;inset:-5px 0}}
 """
 JS="""/* ユニットのページの切り替え（2026-11-16 Kさん 案C＋少し凝る）：押した向きから次のユニットの色の面が絵を覆い（0.28秒）、
    次のページでは面が反対側へ抜けながら、絵・名前の札・文字が同じ向きから順に入る（全体で約0.9秒）。動きを減らす設定では何もしない */
@@ -827,7 +824,9 @@ def lazy_below_fv(t):
     """2026-12-11 スマホ点検：最初に開いたときの画像が約3.9MBあったため、最初の画面（上の帯と集合絵）より下の画像は、画面に近づいてから読み込む"""
     cut = t.find('</section>', t.find('<section class="fv"'))
     head, rest = t[:cut], t[cut:]
-    rest = re.sub(r'<img (?![^>]*\bloading=)', '<img loading="lazy" decoding="async" ', rest)
+    k = rest.find('<dialog')   # 会話の窓（Episode）の絵は、開いたときにすぐ出るよう対象にしない（チェック役 2026-12-11）
+    k = len(rest) if k < 0 else k
+    rest = re.sub(r'<img (?![^>]*\bloading=)', '<img loading="lazy" decoding="async" ', rest[:k]) + rest[k:]
     return head + rest
 
 def main():
